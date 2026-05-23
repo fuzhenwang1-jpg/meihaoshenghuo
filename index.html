@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美好生活星球</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafaf8;
+    --text: #1a1a1a;
+    --text-light: #6b6b6b;
+    --text-lighter: #999;
+    --border: #e8e8e4;
+    --accent: #1a1a1a;
+    --radius: 6px;
+  }
+
+  body {
+    font-family: "PingFang SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* --- Layout --- */
+  .screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    position: relative;
+  }
+
+  .screen-inner {
+    max-width: 640px;
+    width: 100%;
+  }
+
+  /* --- Typography --- */
+  h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .fade-in-bottom {
+    margin-top: 48px;
+    font-size: 15px;
+    color: var(--text-lighter);
+    font-style: italic;
+  }
+
+  /* --- Screen 1: Pulse --- */
+  #screen-1 { background: var(--bg); }
+
+  #screen-1 .pulse-line {
+    margin-top: 64px;
+    font-size: 16px;
+    color: var(--text-light);
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* --- Screen 2: Compare Table --- */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0 40px;
+    font-size: 15px;
+  }
+
+  .compare-table th {
+    text-align: left;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-light);
+    width: 50%;
+  }
+
+  .compare-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  .compare-table td:first-child {
+    color: var(--text-lighter);
+    text-decoration: line-through;
+    text-decoration-color: #d0d0cc;
+  }
+
+  .three-things {
+    margin-top: 40px;
+  }
+  .three-things .item {
+    margin-bottom: 28px;
+    padding-left: 20px;
+    border-left: 2px solid var(--accent);
+  }
+  .three-things .item .num {
+    font-size: 12px;
+    color: var(--text-lighter);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .three-things .item .text {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* --- Screen 3: Builder Profile --- */
+  .not-you {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    color: var(--text-lighter);
+    text-align: center;
+    margin: 40px 0;
+    transition: opacity 0.8s;
+  }
+
+  .is-you {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    text-align: center;
+    margin: 40px 0;
+    display: none;
+  }
+
+  .profile-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+  .profile-list li {
+    padding: 10px 0;
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .profile-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .not-fit {
+    margin-top: 48px;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--text-lighter);
+    line-height: 1.8;
+  }
+  .not-fit strong {
+    color: var(--text);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .walk-away {
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--text-lighter);
+    font-style: italic;
+  }
+
+  /* --- Screen 4: Roadmap --- */
+  .roadmap {
+    margin: 40px 0;
+  }
+  .roadmap .stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .roadmap .stage {
+    background: var(--bg);
+    padding: 20px 14px;
+    text-align: center;
+  }
+  .roadmap .stage .name {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .roadmap .stage .time {
+    font-size: 12px;
+    color: var(--text-lighter);
+    margin-bottom: 4px;
+  }
+  .roadmap .stage .stat {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  .roadmap .stage.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .roadmap .stage.active .time,
+  .roadmap .stage.active .stat { color: rgba(255,255,255,0.7); }
+
+  .where-we-are {
+    margin-top: 40px;
+    padding: 32px 24px;
+    border-left: 3px solid var(--accent);
+    background: #f5f5f2;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .where-we-are .label {
+    font-size: 13px;
+    color: var(--text-lighter);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .where-we-are .body {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .where-we-are .body small {
+    display: block;
+    margin-top: 12px;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--text-light);
+  }
+
+  /* --- Screen 5: Form --- */
+  .form-group {
+    margin: 40px 0 24px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .form-group textarea {
+    width: 100%;
+    height: 180px;
+    padding: 20px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    resize: vertical;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .form-group textarea::placeholder {
+    color: #c0c0ba;
+  }
+
+  .form-note {
+    font-size: 13px;
+    color: var(--text-lighter);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  .btn-submit {
+    display: inline-block;
+    padding: 14px 40px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { background: #333; }
+  .btn-submit:active { transform: scale(0.98); }
+
+  .site-footer {
+    margin-top: 64px;
+    font-size: 13px;
+    color: var(--text-lighter);
+    line-height: 1.8;
+  }
+
+  /* --- Divider --- */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+
+  /* --- Confirmation screen --- */
+  #screen-confirm { display: none; }
+
+  /* --- Mobile --- */
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .screen { padding: 60px 20px; }
+    .roadmap .stages { grid-template-columns: repeat(2, 1fr); }
+    .compare-table { font-size: 14px; }
+    .compare-table td { padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Screen 1: The Question ====== -->
+<section class="screen" id="screen-1">
+  <div class="screen-inner">
+    <h1>AI 能替你做了。<br>那你能替你自己做什么？</h1>
+    <p class="subtitle">
+      生产效率不再是人的核心竞争力。<br>
+      但"怎么活、和谁活、为什么活"——<br>
+      这些问题，没有任何 AI 能替你回答。
+    </p>
+    <p class="pulse-line">我们决定建一个地方。在那里，一群人一起回答这些问题。</p>
+  </div>
+</section>
+
+<!-- ====== Screen 2: The Answer ====== -->
+<section class="screen" id="screen-2">
+  <div class="screen-inner">
+    <h2>美好生活星球</h2>
+    <p class="subtitle" style="font-size:18px; color:var(--text);">
+      不是逃避现实的乌托邦，<br>
+      是重建生活坐标系的共建计划。
+    </p>
+
+    <p style="margin:32px 0 8px; font-size:13px; color:var(--text-lighter); letter-spacing:0.08em;">核心愿景</p>
+    <p style="font-size:18px; font-weight:600; line-height:1.7;">
+      在 AI 接管"做"的时代——<br>
+      用一百个城市节点、一万名联结者，<br>
+      共建人类"怎么活"的操作系统。<br>
+      让每个认真生活的人，不再孤独地摸索。
+    </p>
+
+    <table class="compare-table">
+      <tr><th>不是在做的</th><th>在做的</th></tr>
+      <tr><td>一个课程平台</td><td>一个实践者网络</td></tr>
+      <tr><td>一个意见领袖</td><td>一群建造者</td></tr>
+      <tr><td>你消费内容的地方</td><td>你留下作品的地方</td></tr>
+      <tr><td>让你"变得更好"</td><td>让你找到同行者</td></tr>
+      <tr><td>又一个微信群</td><td>每个城市一个有温度的实体空间</td></tr>
+    </table>
+
+    <p style="font-size:13px; color:var(--text-lighter); letter-spacing:0.08em; margin-top:40px;">当 AI 接管了"做"，人剩下的三件事</p>
+    <div class="three-things">
+      <div class="item">
+        <div class="num">第一</div>
+        <div class="text">你注意什么——在信息洪流中，你选择把注意力放在哪里</div>
+      </div>
+      <div class="item">
+        <div class="num">第二</div>
+        <div class="text">你判断什么——在所有选项都可行时，你选择往哪个方向去</div>
+      </div>
+      <div class="item">
+        <div class="num">第三</div>
+        <div class="text">你和谁联结——谁和你同行、谁会因为你好好活着而被照亮</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Screen 3: The Builders ====== -->
+<section class="screen" id="screen-3">
+  <div class="screen-inner">
+    <h2>我们在找的人</h2>
+
+    <ul class="profile-list">
+      <li>你内在有一把火，但在现在的圈子里很少被真正看见</li>
+      <li>你不缺能力，你缺值得把能力放进去的<strong>方向</strong></li>
+      <li>你不缺方法，你缺和谁一起做的<strong>同伴</strong></li>
+      <li>你不只是"想做点不一样的事"——你已经在做了</li>
+      <li>你可能自己都不知道自己在找什么。但你看到这里的时候，心里动了一下。</li>
+    </ul>
+
+    <div class="not-fit">
+      <strong>如果你符合以下任何一种，这里可能不适合你：</strong>
+      想"学点东西"但不想动手实践。<br>
+      想"认识人"但不想深交。<br>
+      想"找个副业"快速变现。<br>
+      看到这觉得"跟我没关系"。
+    </div>
+
+    <p class="walk-away">没关系。走好。走的人越多，留下的人越对。</p>
+  </div>
+</section>
+
+<!-- ====== Screen 4: The Roadmap ====== -->
+<section class="screen" id="screen-4">
+  <div class="screen-inner">
+    <h2>很远。但每一步都是<br>听得见脚步声的那种。</h2>
+
+    <div class="roadmap">
+      <div class="stages">
+        <div class="stage active">
+          <div class="name">火种期</div>
+          <div class="time">2026-2027</div>
+          <div class="stat">100人 · 1城</div>
+        </div>
+        <div class="stage">
+          <div class="name">节点期</div>
+          <div class="time">2027-2029</div>
+          <div class="stat">500人 · 10城</div>
+        </div>
+        <div class="stage">
+          <div class="name">网络期</div>
+          <div class="time">2029-2032</div>
+          <div class="stat">3000人 · 30城</div>
+        </div>
+        <div class="stage">
+          <div class="name">生态期</div>
+          <div class="time">2032-2050</div>
+          <div class="stat">10000人 · 100城</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="where-we-are">
+      <div class="label">我们现在在</div>
+      <div class="body">火种期的第一天。<small>你不是在"加入一个已经成型的东西"。你是在成为它成型的原因。</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Screen 5: Join ====== -->
+<section class="screen" id="screen-5">
+  <div class="screen-inner">
+    <h2>一个问题。一个回答。<br>就是开始。</h2>
+
+    <form id="join-form">
+      <div class="form-group">
+        <label for="answer">
+          如果给你三年时间，在"重建人类生活坐标系"的方向上，你最想解决什么问题？
+        </label>
+        <textarea
+          id="answer"
+          name="answer"
+          placeholder="写一句话也行，写一段故事也行。写你已经在做的事，写你想做但还没开始的事，写你这些年隐约在寻找但说不清楚的那个东西——都可以。"
+          required
+        ></textarea>
+      </div>
+
+      <p class="form-note">
+        我们会认真看每一份回答。是的，每一个。<br>
+        前100位回复的人，会成为这场共建的第一批参与者。不是"种子用户"，是共建者。
+      </p>
+
+      <button type="submit" class="btn-submit">提交。然后等我们来找你。</button>
+    </form>
+
+    <div class="site-footer">
+      美好生活星球 · 由联结宇宙社区建造<br>
+      <span style="font-style:italic;">不是我们在找人。是同类在认出同类。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Confirmation Screen ====== -->
+<section class="screen" id="screen-confirm">
+  <div class="screen-inner" style="text-align:center;">
+    <p style="font-size:24px; font-weight:700; margin-bottom:32px;">收到了。</p>
+    <p style="font-size:17px; color:var(--text-light); line-height:2;">
+      我们会认真看每一份回答。<br><br>
+      如果对上了，我们会来找你。<br>
+      如果没有——<br>
+      谢谢你认真走到了这里，没有半路走掉。
+    </p>
+    <p style="margin-top:48px; font-size:15px; color:var(--text-lighter); font-style:italic;">
+      同类认出同类，需要时间。<br>不急。
+    </p>
+  </div>
+</section>
+
+<script>
+  // =============================================
+  // 配置：把你的飞书机器人 Webhook URL 填在这里
+  // 创建步骤见：联结宇宙/10-美好生活星球-网站文案.md
+  // =============================================
+  const FEISHU_WEBHOOK = 'https://open.feishu.cn/open-apis/bot/v2/hook/a6d8ad21-371a-4bb3-b8aa-11022f64e56a';
+
+  document.getElementById('join-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var answer = document.getElementById('answer').value.trim();
+    if (!answer) return;
+
+    // Hide all screens, show confirmation
+    document.querySelectorAll('.screen').forEach(function(el) {
+      if (el.id === 'screen-confirm') {
+        el.style.display = 'flex';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+
+    // Send to Feishu bot webhook
+    if (FEISHU_WEBHOOK) {
+      var now = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', FEISHU_WEBHOOK, true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.send(JSON.stringify({
+        msg_type: 'text',
+        content: {
+          text: '🔔 新的共建者申请\n\n📅 ' + now + '\n\n' + answer
+        }
+      }));
+    } else {
+      // 未配置 webhook → 控制台查看
+      console.log('新的共建者申请:', answer);
+    }
+
+    // Scroll to confirmation
+    document.getElementById('screen-confirm').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
